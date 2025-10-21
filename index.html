@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EARN WITH PROFESSOR</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card: #121212;
+            --accent: #00ff8c;
+            --accent-dark: #00c46b;
+            --glow: 0 0 8px var(--accent), 0 0 16px var(--accent);
+            --radius: 12px;
+            --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: var(--bg);
+            color: #e6e6e6;
+            font-family: var(--font);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle at top, #111 0%, var(--bg) 70%);
+            border-bottom: 2px solid var(--accent);
+        }
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: var(--accent);
+            text-shadow: var(--glow);
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ccc;
+        }
+        .bonus-badge {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--accent);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: var(--glow);
+        }
+        .withdraw-info {
+            background: var(--card);
+            border: 1px solid #222;
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .withdraw-info h2 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .tasks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .task-card {
+            background: var(--card);
+            border: 1px solid #222;
+            border-radius: var(--radius);
+            padding: 25px;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+        .task-card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        .task-reward {
+            display: inline-block;
+            background: #1f1f1f;
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .special-reward {
+            background: #ff0080;
+            color: #fff;
+        }
+        .task-image {
+            width: 100%;
+            border-radius: var(--radius);
+            margin: 12px 0;
+            border: 1px solid #333;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .3s, box-shadow .3s;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: var(--accent-dark);
+            box-shadow: var(--glow);
+        }
+        .special-btn {
+            background: #ff0080;
+            color: #fff;
+        }
+        .special-btn:hover {
+            background: #e60073;
+            box-shadow: 0 0 8px #ff0080, 0 0 16px #ff0080;
+        }
+        .timer-container {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        #timer {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 10px 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .contact-info {
+            margin-top: 15px;
+            font-size: .95rem;
+        }
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        .disclaimer {
+            background: rgba(255, 0, 0, .08);
+            border-left: 4px solid red;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: .9rem;
+            color: #ff8c8c;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .payment-method {
+            background: var(--card);
+            border: 1px solid #222;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            border-top: 1px solid #222;
+            color: #777;
+            font-size: .9rem;
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EARN WITH PROFESSOR</h1>
+            <p class="subtitle">Complete short tasks and get money</p>
+            <div class="bonus-badge">Sign-up bonus: 200 PKR</div>
+        </header>
+
+        <section class="withdraw-info">
+            <h2>Easy Withdrawals</h2>
+            <p>Withdraw via JazzCash, EasyPaisa or bank account</p>
+            <p><strong>Minimum withdraw:</strong> 1 500 PKR</p>
+            <p>Every task pays <strong>150 PKR</strong> (except where stated)</p>
+        </section>
+
+        <div class="tasks-container">
+            <!-- Task 1 -->
+            <div class="task-card">
+                <h3>Task 1 – Share on WhatsApp</h3>
+                <p>Share the link with 5 friends on WhatsApp and earn <strong>150 PKR</strong></p>
+                <span class="task-reward">150 PKR</span>
+                <img src="https://i.ibb.co/HLYXvbXK/Screenshot-20250820-231631-Whats-App-Business.jpg" alt="WhatsApp share" class="task-image">
+                <a href="https://whatsapp.com/channel/0029VbBGjOwHLHQS9vUIIl27" target="_blank" class="btn">Share Now</a>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="task-card">
+                <h3>Task 2 – Stay 30 min on site</h3>
+                <p>Keep this page open for 30 minutes and earn <strong>500 PKR</strong></p>
+                <span class="task-reward special-reward">500 PKR</span>
+                <div class="timer-container">
+                    <p>Time remaining</p>
+                    <div id="timer">30:00</div>
+                    <button id="startTimer" class="btn">Start Timer</button>
+                </div>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="task-card">
+                <h3>Task 3 – Download & send image</h3>
+                <p>Download the image and send it to the owner for <strong>700 PKR</strong></p>
+                <span class="task-reward special-reward">700 PKR</span>
+                <div class="disclaimer">
+                    ⚠️ Content may be NSFW. Proceed at your own discretion.
+                </div>
+                <a href="https://www.mediafire.com/file/uuw81fa9omtujyd/make+money.webp/file" target="_blank" class="btn special-btn">Download Image</a>
+                <div class="contact-info">
+                    Send to: <a href="https://wa.me/+375299171913" target="_blank">+375 29 917-19-13</a>
+                </div>
+            </div>
+
+            <!-- Task 4 -->
+            <div class="task-card">
+                <h3>Task 4 – Watch 10 ads</h3>
+                <p>Watch 10 video ads completely</p>
+                <span class="task-reward">150 PKR</span>
+                <button class="btn" onclick="alert('Ad-player will open here (demo).')">Start Watching</button>
+            </div>
+
+            <!-- Task 5 -->
+            <div class="task-card">
+                <h3>Task 5 – Quick survey</h3>
+                <p>5-minute survey about your preferences</p>
+                <span class="task-reward">150 PKR</span>
+                <button class="btn" onclick="alert('Survey form will open here (demo).')">Start Survey</button>
+            </div>
+
+            <!-- Task 6 -->
+            <div class="task-card">
+                <h3>Task 6 – Install app 24 h</h3>
+                <p>Install our partner app and keep it 24 h</p>
+                <span class="task-reward">150 PKR</span>
+                <a href="#" class="btn" onclick="alert('APK download will start (demo).'); return false;">Download App</a>
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-method">JazzCash</div>
+            <div class="payment-method">EasyPaisa</div>
+            <div class="payment-method">Bank Account</div>
+        </div>
+
+        <footer>
+            <p>EARN WITH PROFESSOR &copy; 2023 – 2025 | Withdraw limit: 1 500 PKR</p>
+            <p>Support: support@earnwithprofessor.com</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ---------- 30-MINUTE TIMER ---------- */
+        const timerEl = document.getElementById('timer');
+        const startBtn = document.getElementById('startTimer');
+        let total = 30 * 60; // seconds
+        let interval;
+
+        function pad(n) { return n.toString().padStart(2, '0'); }
+
+        function updateTimer() {
+            const m = pad(Math.floor(total / 60));
+            const s = pad(total % 60);
+            timerEl.textContent = `${m}:${s}`;
+            if (total <= 0) {
+                clearInterval(interval);
+                timerEl.textContent = 'Completed!';
+                startBtn.textContent = '500 PKR Credited';
+                startBtn.disabled = true;
+                alert('🎉 30 minutes finished! 500 PKR added to your balance.');
+            }
+            total--;
+        }
+        startBtn.addEventListener('click', () => {
+            if (interval) return; // already running
+            startBtn.textContent = 'Timer running…';
+            startBtn.disabled = true;
+            interval = setInterval(updateTimer, 1000);
+        });
+    </script>
+</body>
+</html>
